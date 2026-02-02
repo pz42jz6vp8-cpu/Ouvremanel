@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>Demande Valentine 💝</title>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      animation: {
+        float: 'float 6s ease-in-out infinite',
+        shake: 'shake 0.3s infinite',
+        fall: 'fall linear infinite'
+      }
+    }
+  }
+}
+</script>
+
+<style>
+/* ANIMATIONS */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+@keyframes shake {
+  0% { transform: translate(0); }
+  25% { transform: translate(-5px); }
+  50% { transform: translate(5px); }
+  75% { transform: translate(-5px); }
+  100% { transform: translate(0); }
+}
+@keyframes fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* STYLE GLOBAL */
+body {
+  background: linear-gradient(160deg, #fbc2eb, #a6c1ee);
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* COEURS FLOTANTS */
+.heart {
+  position: absolute;
+  color: rgba(255,255,255,0.4);
+  animation: float 8s infinite;
+  user-select: none;
+}
+
+/* PÉTALES DE ROSES */
+.petal {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: fall 5s linear infinite;
+  pointer-events: none;
+  opacity: 0.8;
+}
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center relative text-white">
+
+<!-- COEURS ANIMÉS -->
+<div class="heart text-4xl" style="top:10%; left:15%">💖</div>
+<div class="heart text-5xl" style="top:40%; left:70%">💘</div>
+<div class="heart text-3xl" style="top:70%; left:30%">💕</div>
+<div class="heart text-6xl" style="top:20%; left:80%">❤️</div>
+
+<!-- PÉTALES DE ROSES -->
+<script>
+for(let i=0;i<25;i++){
+  const petal = document.createElement('div');
+  petal.className='petal';
+  petal.style.left=Math.random()*100+'vw';
+  petal.style.animationDuration=(3+Math.random()*4)+'s';
+  petal.style.fontSize=(12+Math.random()*24)+'px';
+  petal.textContent='🌹';
+  document.body.appendChild(petal);
+}
+</script>
+
+<!-- MUSIQUE ROMANTIQUE -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7b6c07c6b2.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ÉCRAN CODE SECRET -->
+<div id="lockScreen" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+  <div class="bg-white/90 backdrop-blur-xl rounded-3xl p-10 text-center shadow-2xl max-w-sm">
+    <h2 class="text-3xl font-extrabold text-pink-500 mb-6">Accès secret 💌</h2>
+    <input id="codeInput" type="password" placeholder="••••"
+      class="px-4 py-3 text-center text-xl text-gray-800 rounded-xl border-2 border-pink-300 mb-4 w-full">
+    <button onclick="checkCode()"
+      class="px-6 py-3 bg-gradient-to-r from-pink-400 to-rose-500 text-white rounded-xl font-bold hover:scale-105 transition">
+      Entrer 💖
+    </button>
+    <p id="error" class="text-red-500 mt-3 hidden">Mauvais code 😈</p>
+  </div>
+</div>
+
+<!-- PAGE PRINCIPALE -->
+<div id="valentinePage" class="hidden min-h-screen w-full flex flex-col justify-center items-center text-center px-6">
+
+<h1 id="dynamicTitle" class="text-4xl md:text-6xl font-extrabold mb-16 drop-shadow-lg">
+<span id="nameDisplay"></span>,<br>
+veux-tu être ma Valentine ? 💍💘
+</h1>
+
+<div class="flex gap-8 flex-wrap justify-center">
+<button id="oui"
+class="px-10 py-5 text-xl font-bold bg-gradient-to-r from-pink-500 to-red-400 rounded-full shadow-2xl transition">
+Oui, évidemment 😍
+</button>
+
+<button id="non"
+class="px-10 py-5 text-xl font-bold bg-white text-gray-800 rounded-full shadow-xl">
+Non 🙄
+</button>
+</div>
+
+<div id="success" class="fixed inset-0 bg-black/80 flex flex-col justify-center items-center hidden">
+  <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" class="w-72 mb-6">
+  <h2 class="text-4xl font-black text-pink-400 animate-pulse">
+    Je t’aime déjà encore plus 💖
+  </h2>
+</div>
+
+</div>
+
+<script>
+// VARIABLES
+const lockScreen = document.getElementById('lockScreen');
+const page = document.getElementById('valentinePage');
+const music = document.getElementById('music');
+const error = document.getElementById('error');
+
+// FONCTION CODE SECRET
+function checkCode() {
+  const code = document.getElementById('codeInput').value.trim();
+  if(code === '2501'){
+    lockScreen.style.display='none';
+    page.classList.remove('hidden');
+    music.volume = 0.5;
+    music.play().catch(()=>console.log("Lecture auto bloquée"));
+    const name = prompt("Ton prénom 💕");
+    document.getElementById('nameDisplay').textContent = name || '';
+  } else {
+    error.classList.remove('hidden');
+    if(navigator.vibrate) navigator.vibrate(300);
+  }
+}
+
+// BOUTONS
+const oui=document.getElementById('oui');
+const non=document.getElementById('non');
+let scale=1;
+
+function moveNon(){
+  non.style.position='absolute';
+  non.style.left=Math.random()*(window.innerWidth-150)+'px';
+  non.style.top=Math.random()*(window.innerHeight-150)+'px';
+  non.classList.add('animate-shake');
+  scale+=0.15;
+  oui.style.transform=`scale(${scale})`;
+}
+
+non.addEventListener('mouseenter',moveNon);
+non.addEventListener('click',moveNon);
+
+oui.addEventListener('click',()=>{
+  document.querySelectorAll('button').forEach(b=>b.style.display='none');
+  document.getElementById('dynamicTitle').style.display='none';
+  document.getElementById('success').classList.remove('hidden');
+});
+</script>
+
+</body>
+</html>
